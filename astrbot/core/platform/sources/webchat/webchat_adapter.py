@@ -269,6 +269,15 @@ class WebChatAdapter(Platform):
                 message_event.set_extra(
                     "thread_selected_text", payload.get("thread_selected_text")
                 )
+                message_event.set_extra(
+                    "skip_user_history", payload.get("skip_user_history")
+                )
+                message_event.set_extra(
+                    "_skip_memory_inject", payload.get("_skip_memory_inject")
+                )
+                message_event.set_extra(
+                    "_is_mindcraft_system", payload.get("_is_mindcraft_system")
+                )
 
         return message_event
 

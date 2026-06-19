@@ -477,6 +477,14 @@ class InternalAgentSubStage(Stage):
 
         messages_to_save: list[Message] = []
         skipped_initial_system = False
+        skip_user_history = event.get_extra("skip_user_history", False)
+        # 如果 skip_user_history 为 true，从 all_messages 末尾找到最后一个
+        # role=="user" 且无 _no_save 标记的消息，标记为 _no_save= True
+        if skip_user_history:
+            for i in range(len(all_messages) - 1, -1, -1):
+                if all_messages[i].role == "user" and not all_messages[i]._no_save:
+                    all_messages[i]._no_save = True
+                    break
         for message in all_messages:
             if message.role == "system" and not skipped_initial_system:
                 skipped_initial_system = True

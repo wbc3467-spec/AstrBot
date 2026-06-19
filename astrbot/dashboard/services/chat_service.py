@@ -737,6 +737,8 @@ class ChatService:
         message_id = str(uuid.uuid4())
         llm_checkpoint_id = post_data.get("_llm_checkpoint_id") or str(uuid.uuid4())
         skip_user_history = bool(post_data.get("_skip_user_history"))
+        skip_memory_inject = post_data.get("_skip_memory_inject")
+        is_mindcraft_system = post_data.get("_is_mindcraft_system")
         back_queue = webchat_queue_mgr.get_or_create_back_queue(
             message_id,
             webchat_conv_id,
@@ -970,6 +972,9 @@ class ChatService:
                     "message_id": message_id,
                     "llm_checkpoint_id": llm_checkpoint_id,
                     "thread_selected_text": thread_selected_text,
+                    "skip_user_history": skip_user_history,
+                    "_skip_memory_inject": skip_memory_inject,
+                    "_is_mindcraft_system": is_mindcraft_system,
                 },
             ),
         )
